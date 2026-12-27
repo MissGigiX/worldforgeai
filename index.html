@@ -73,14 +73,17 @@ h1{font-size:clamp(4.25rem,6.4vw,6.6rem);line-height:1.06;letter-spacing:-.056em
 .highlights{background:linear-gradient(98deg,#0e0f20 0%,#0b101e 56%,#100e20);border-block:1px solid var(--edge)}
 .columns{display:grid;grid-template-columns:1fr 1fr 1fr;padding-block:clamp(42px,4.2vw,68px);width:min(90%,1350px)}
 .columns article{--accent:176,135,255;display:flex;gap:clamp(14px,1.35vw,25px);padding-inline:clamp(22px,2.4vw,42px);position:relative}
-.columns article+article{border-left:1px solid #282b40}
-.columns article:nth-child(2){--accent:112,170,255}
-.columns article:nth-child(3){--accent:236,124,226}
+.columns article~article{border-left:1px solid #282b40}
+.columns article:nth-of-type(2){--accent:112,170,255}
+.columns article:nth-of-type(3){--accent:236,124,226}
 .symbol,.dismiss,#toggle{align-items:center;justify-content:center}
 .symbol{width:50px;height:50px;flex:none;display:flex;color:rgb(var(--accent));background:linear-gradient(135deg,rgba(var(--accent),.16),rgba(var(--accent),.03));border:1px solid rgba(var(--accent),.17);border-radius:15px}
 .symbol svg{width:26px;height:26px;stroke-width:1.55}
 .columns h2{font-size:clamp(1.2rem,1.54vw,1.52rem);letter-spacing:-.03em;line-height:1.35;margin:2px 0 10px}
 .columns p,.road p,.questions p,.creator p,.prompt p{color:var(--muted);line-height:1.65;text-wrap:pretty}
+.columns sup,.plan-note span{color:var(--lav);font-weight:700}
+.columns sup{font-size:.85em;line-height:0}
+.plan-note{grid-column:1/-1;grid-row:2;display:flex;gap:.35em;margin:24px clamp(22px,2.4vw,42px) 0;color:var(--muted);font-size:.875rem;line-height:1.5;text-wrap:pretty}
 .block{padding-block:clamp(68px,7.2vw,120px)}
 .eyebrow{font-size:.84rem;text-transform:uppercase;font-weight:700;color:var(--lav);letter-spacing:.14em;margin-bottom:13px}
 .dismiss{display:flex;width:42px;height:42px;border-radius:10px}
@@ -103,7 +106,8 @@ summary:hover{color:#cbbeff}
 .creator p{margin-top:16px;font-size:1.1rem}
 .end{justify-content:space-between;gap:24px;padding-block:38px;font-size:.9rem}
 .end .brand{font-size:1.16rem;gap:7px}
-.end p{color:var(--muted);text-align:center}
+.end p{color:var(--muted);text-align:center;text-wrap:balance}
+.end>a:last-child{white-space:nowrap}
 .end>a:last-child:hover{color:var(--lav)}
 body:has(dialog[open]){overflow:hidden}
 dialog{padding:0;background:#0e1120;color:inherit;border-radius:17px;border:1px solid #3d3e56;max-width:min(94%,1480px);max-height:94dvh;overflow:auto;overscroll-behavior:contain}
@@ -156,7 +160,9 @@ dialog::backdrop{background:#010513dd;backdrop-filter:blur(12px)}
  .art{bottom:16px;padding:7px 11px}
  .columns{display:flex;flex-direction:column;width:89%;padding-block:10px}
  .columns article{flex-direction:row;gap:18px;padding:26px 0}
- .columns article+article{border-left:none;border-top:1px solid var(--edge)}
+ .columns article~article{border-left:none;border-top:1px solid var(--edge)}
+ .columns article:first-child{padding-bottom:10px}
+ .plan-note{margin:0 0 26px 62px}
  .columns h2{margin:0 0 6px}
  .columns p{line-height:1.55}
  .symbol{height:44px;width:44px;border-radius:12px}
@@ -188,6 +194,7 @@ dialog::backdrop{background:#010513dd;backdrop-filter:blur(12px)}
  .actions .btn{width:100%;padding-inline:2.45vw;font-size:.95rem}
  .actions{flex-wrap:wrap;gap:8px}
  .columns article{gap:13px}
+ .plan-note{margin-left:51px}
  .hero{padding-top:32px}
  .symbol{width:38px;height:38px}
 }
@@ -249,8 +256,12 @@ dialog::backdrop{background:#010513dd;backdrop-filter:blur(12px)}
   <div class="wrap columns">
    <article>
     <div class="symbol"><svg aria-hidden="true"><use href="#spark"/></svg></div>
-    <div><h2>Build with AI</h2><p>Use AI to build a full world or a custom object.</p></div>
+    <div>
+     <h2>Build with AI</h2>
+     <p>Connect your own ChatGPT account and use AI to build a full world or a custom object.<sup aria-hidden="true">*</sup></p>
+    </div>
    </article>
+   <small class="plan-note"><span aria-hidden="true">*</span> Each AI request uses your own ChatGPT allowance or credits. Plan eligibility and usage limits apply.</small>
    <article>
     <div class="symbol"><svg aria-hidden="true"><use href="#cube"/></svg></div>
     <div><h2>Edit in 3D</h2><p>Move and rotate objects. Walk through the space to check the view from the front door.</p></div>
@@ -291,7 +302,7 @@ dialog::backdrop{background:#010513dd;backdrop-filter:blur(12px)}
 <footer>
  <div class="wrap end">
   <a class="brand" href="#home" aria-label="WorldForgeAI home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IndmUG9ydGFsU3RlcHMiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRDUyQ0Q4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NTZGMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0iI0Q1MkNEOCIgZD0iTTggMjcgNjcgMXYxN0wyMyAzN3Y0NUw4IDk1WiIvPgogIDxwYXRoIGZpbGw9IiMzOTU2RjAiIGQ9Im01MiAzMyAxOS05IDIxIDEwdjYxTDc3IDgyVjQ0WiIvPgogIDxwYXRoIGZpbGw9InVybCgjd2ZQb3J0YWxTdGVwcykiIGQ9Ik00MCA3NGgyMGw1IDRIMzVabS04IDhoMzZsNiA1SDI2Wm0tMTAgOWg1Nmw5IDhIMTNaIi8+CiAgPHBhdGggZmlsbD0iI0ZGRkZGRiIgZD0iTTUwIDQ1YzEuMyA2LjQgMyA4LjIgOS41IDkuNUM1MyA1NS44IDUxLjMgNTcuNiA1MCA2NGMtMS4zLTYuNC0zLTguMi05LjUtOS41QzQ3IDUzLjIgNDguNyA1MS40IDUwIDQ1WiIvPgo8L3N2Zz4K" width="27" height="27" alt=""><span>WorldForge<span class="ink">AI</span></span></a>
-  <p>Independent community project. Unaffiliated with 3DXChat.</p>
+  <p>WorldForgeAI is an independent community project and is not affiliated with or endorsed by 3DXChat or OpenAI.</p>
   <a href="#home">Back to top</a>
  </div>
 </footer>
